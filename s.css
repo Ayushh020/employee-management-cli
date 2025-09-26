@@ -1,0 +1,26 @@
+*{
+    padding: 0px;
+    .firstmargin: 0px;
+    box-sizing: border-box;
+}
+body{
+    background-color: black;
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center ;
+}
+.container{
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    grid-template-columns:1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr; 
+    background-color: aquamarine;
+    height: 800px;
+    width: 800px;
+}
+.white{
+    background-color: white;
+}
+.brown{
+    background-color: brown;
+}

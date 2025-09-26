@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Nexus: Digital Defender</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #cccccc;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00ffff;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .title {
+                font-size: 2rem;
+            }
+        }
+
+        .mission-panel {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .mission-title {
+            font-size: 1.8rem;
+            color: #00ffff;
+            margin-bottom: 20px;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .start-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            color: #666;
+        }
+
+        .start-button {
+            background: linear-gradient(45deg, #00ffff, #0066ff);
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            transform: scale(1);
+        }
+
+        .start-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.3);
+        }
+
+        .scenario-tag {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff6666;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .scenario-title {
+            font-size: 1.4rem;
+            color: #ff6666;
+            margin-bottom: 15px;
+        }
+
+        .scenario-description {
+            color: #cccccc;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .email-preview {
+            background: rgba(50, 50, 50, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #666;
+        }
+
+        .email-field {
+            margin-bottom: 10px;
+        }
+
+        .email-field strong {
+            color: #ffff00;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-button {
+            background: rgba(50, 50, 50, 0.6);
+            border: 1px solid #666;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .option-button:hover:not(:disabled) {
+            border-color: #00ffff;
+            background: rgba(0, 255, 255, 0.1);
+        }
+
+        .option-button.correct {
+            background: rgba(0, 255, 0, 0.2);
+            border-color: #00ff00;
+            color: #66ff66;
+        }
+
+        .option-button.incorrect {
+            background: rgba(255, 0, 0, 0.2);
+            border-color: #ff0000;
+            color: #ff6666;
+        }
+
+        .option-button:disabled {
+            cursor: not-allowed;
+        }
+
+        .result-panel {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid;
+        }
+
+        .result-panel.success {
+            background: rgba(0, 255, 0, 0.1);
+            border-color: #00ff00;
+        }
+
+        .result-panel.failure {
+            background: rgba(255, 0, 0, 0.1);
+            border-color: #ff0000;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .continue-button {
+            background: #00ffff;
+            color: #000;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .continue-button:hover {
+            background: #66ffff;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .powerup-panel {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 0, 255, 0.3);
+        }
+
+        .powerup-title {
+            font-size: 1.4rem;
+            color: #ff00ff;
+            margin-bottom: 20px;
+        }
+
+        .powerup-item {
+            background: rgba(50, 50, 50, 0.8);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .powerup-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .powerup-name {
+            font-weight: bold;
+            flex-grow: 1;
+        }
+
+        .powerup-badge {
+            background: #00ffff;
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .powerup-description {
+            font-size: 0.9rem;
+            color: #cccccc;
+            margin-bottom: 15px;
+        }
+
+        .buy-button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .buy-button:not(:disabled) {
+            background: #ff00ff;
+            color: white;
+        }
+
+        .buy-button:not(:disabled):hover {
+            background: #ff66ff;
+        }
+
+        .buy-button:disabled {
+            background: #666;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .controls-panel {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(128, 128, 128, 0.3);
+        }
+
+        .controls-title {
+            font-size: 1.4rem;
+            color: #cccccc;
+            margin-bottom: 20px;
+        }
+
+        .reset-button {
+            width: 100%;
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: background 0.3s;
+        }
+
+        .reset-button:hover {
+            background: #ff3333;
+        }
+
+        .game-tips {
+            font-size: 0.8rem;
+            color: #999;
+            line-height: 1.4;
+        }
+
+        .game-tips p {
+            margin-bottom: 5px;
+        }
+
+        .game-over-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .game-over-panel {
+            background: rgba(100, 0, 0, 0.95);
+            border: 2px solid #ff0000;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .game-over-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            color: #ff6666;
+        }
+
+        .game-over-title {
+            font-size: 2rem;
+            color: #ff6666;
+            margin-bottom: 15px;
+        }
+
+        .final-score {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        .final-score span {
+            color: #ffff00;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+        }
+
+        .icon-shield::before { content: "🛡️"; }
+        .icon-zap::before { content: "⚡"; }
+        .icon-star::before { content: "⭐"; }
+        .icon-trophy::before { content: "🏆"; }
+        .icon-alert::before { content: "⚠️"; }
+        .icon-lock::before { content: "🔒"; }
+        .icon-wifi::before { content: "📶"; }
+        .icon-eye::before { content: "👁️"; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">CYBER NEXUS: DIGITAL DEFENDER</h1>
+            <p class="subtitle">Protect the digital realm from cyber threats</p>
+        </div>
+
+        <!-- Stats Panel -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="icon icon-star"></span>
+                    <span>Level</span>
+                </div>
+                <div class="stat-value" id="level-display">1</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="icon icon-shield"></span>
+                    <span>Health</span>
+                </div>
+                <div class="stat-value" id="health-display" style="color: #00ff00;">100%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="icon icon-trophy"></span>
+                    <span>Score</span>
+                </div>
+                <div class="stat-value" id="score-display" style="color: #ff00ff;">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="icon icon-zap"></span>
+                    <span>Credits</span>
+                </div>
+                <div class="stat-value" id="credits-display" style="color: #ffff00;">50</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="icon icon-alert"></span>
+                    <span>Time</span>
+                </div>
+                <div class="stat-value" id="time-display" style="color: #ff6666;">60s</div>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div class="main-grid">
+            <!-- Mission Area -->
+            <div class="mission-panel">
+                <h2 class="mission-title">Mission Control</h2>
+                
+                <!-- Start Screen -->
+                <div id="start-screen" class="start-screen">
+                    <div class="start-icon">🛡️</div>
+                    <p style="color: #cccccc; margin-bottom: 30px;">Ready to defend the digital frontier?</p>
+                    <button class="start-button" onclick="startMission()">START MISSION</button>
+                </div>
+
+                <!-- Active Mission -->
+                <div id="mission-content" class="hidden">
+                    <div class="scenario-tag" id="scenario-type">Email Security</div>
+                    <h3 class="scenario-title" id="scenario-title">Loading...</h3>
+                    <p class="scenario-description" id="scenario-description">Loading scenario...</p>
+
+                    <div id="email-preview" class="email-preview hidden">
+                        <div class="email-field"><strong>From:</strong> <span id="email-from"></span></div>
+                        <div class="email-field"><strong>Subject:</strong> <span id="email-subject"></span></div>
+                        <div class="email-field" style="font-size: 0.9rem; color: #cccccc; margin-top: 15px;">
+                            <span id="email-body"></span>
+                        </div>
+                    </div>
+
+                    <div class="options-container" id="options-container">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+
+                    <div id="result-panel" class="result-panel hidden">
+                        <div class="result-header">
+                            <span id="result-icon"></span>
+                            <span id="result-title"></span>
+                        </div>
+                        <p id="result-explanation"></p>
+                        <p id="result-reward"></p>
+                        <button class="continue-button" onclick="completeMission()">Continue</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Power-ups Store -->
+                <div class="powerup-panel">
+                    <h3 class="powerup-title">Cyber Arsenal</h3>
+                    <div id="powerups-container">
+                        <!-- Power-ups will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Game Controls -->
+                <div class="controls-panel">
+                    <h3 class="controls-title">Game Controls</h3>
+                    <button class="reset-button" onclick="resetGame()">Reset Game</button>
+                    <div class="game-tips">
+                        <p>• Complete missions to earn points and credits</p>
+                        <p>• Buy power-ups to enhance your defenses</p>
+                        <p>• Maintain your health by making correct decisions</p>
+                        <p>• Level up by reaching score milestones</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="game-over-overlay" class="game-over-overlay hidden">
+            <div class="game-over-panel">
+                <div class="game-over-icon">⚠️</div>
+                <h2 class="game-over-title">SYSTEM COMPROMISED</h2>
+                <p style="color: #cccccc; margin-bottom: 25px;">Your digital defenses have been breached!</p>
+                <p class="final-score">Final Score: <span id="final-score">0</span></p>
+                <button class="start-button" onclick="resetGame()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        let gameState = {
+            level: 1,
+            health: 100,
+            score: 0,
+            credits: 50,
+            powerUps: { firewall: 0, encryption: 0, vpn: 0 },
+            timeRemaining: 60,
+            gameRunning: false
+        };
+
+        let currentScenario = null;
+        let selectedAnswer = null;
+        let gameTimer = null;
+
+        // Game Data
+        const scenarios = [
+            {
+                id: 'phishing',
+                type: 'Email Security',
+                title: 'Suspicious Email Detected',
+                description: 'A suspicious email has arrived claiming to be from your bank asking you to verify your account immediately.',
+                email: {
+                    from: 'security@banksafety.net',
+                    subject: 'URGENT: Account Verification Required',
+                    body: 'Your account will be suspended in 24 hours. Click here to verify: http://bank-verify-now.tk/login'
+                },
+                options: [
+                    { id: 'click', text: 'Click the link to verify', correct: false, damage: 30 },
+                    { id: 'delete', text: 'Delete the email immediately', correct: true, reward: 20 },
+                    { id: 'forward', text: 'Forward to IT department', correct: false, damage: 10 },
+                    { id: 'reply', text: 'Reply asking for more info', correct: false, damage: 15 }
+                ],
+                explanation: 'This is a phishing attempt. Red flags: suspicious domain (.tk), urgent language, and requesting immediate action.'
+            },
+            {
+                id: 'password',
+                type: 'Access Control',
+                title: 'Password Policy Violation',
+                description: 'A user wants to set "Password123!" as their new password. What should you recommend?',
+                options: [
+                    { id: 'allow', text: 'Allow it - meets basic requirements', correct: false, damage: 20 },
+                    { id: 'suggest', text: 'Suggest a stronger, unique passphrase', correct: true, reward: 25 },
+                    { id: 'reject', text: 'Reject but offer no guidance', correct: false, damage: 5 },
+                    { id: 'ignore', text: 'Let them decide', correct: false, damage: 15 }
+                ],
+                explanation: 'Strong passwords should be unique, complex, and not based on dictionary words or common patterns.'
+            },
+            {
+                id: 'malware',
+                type: 'Threat Detection',
+                title: 'Suspicious File Download',
+                description: 'System alerts show a file "invoice.pdf.exe" was downloaded from an unknown source.',
+                options: [
+                    { id: 'run', text: 'Run the file to check contents', correct: false, damage: 40 },
+                    { id: 'quarantine', text: 'Quarantine and scan the file', correct: true, reward: 30 },
+                    { id: 'ignore', text: 'Ignore the alert', correct: false, damage: 25 },
+                    { id: 'share', text: 'Share with team to analyze', correct: false, damage: 20 }
+                ],
+                explanation: 'Double file extensions are a common malware trick. Always quarantine suspicious files first.'
+            },
+            {
+                id: 'social_engineering',
+                type: 'Social Engineering',
+                title: 'Urgent CEO Request',
+                description: 'You receive a call from someone claiming to be the CEO, urgently requesting access credentials for a critical system.',
+                options: [
+                    { id: 'provide', text: 'Provide the credentials immediately', correct: false, damage: 50 },
+                    { id: 'verify', text: 'Verify identity through official channels', correct: true, reward: 35 },
+                    { id: 'delay', text: 'Ask them to call back later', correct: false, damage: 10 },
+                    { id: 'transfer', text: 'Transfer to another department', correct: false, damage: 20 }
+                ],
+                explanation: 'Always verify identity through established channels before providing sensitive information, regardless of claimed authority.'
+            },
+            {
+                id: 'ransomware',
+                type: 'Ransomware Attack',
+                title: 'Files Encrypted!',
+                description: 'Multiple systems show encrypted files with a ransom note demanding payment in cryptocurrency within 24 hours.',
+                options: [
+                    { id: 'pay', text: 'Pay the ransom to recover files', correct: false, damage: 45 },
+                    { id: 'isolate', text: 'Isolate systems and activate backup recovery', correct: true, reward: 40 },
+                    { id: 'ignore', text: 'Ignore and continue working', correct: false, damage: 35 },
+                    { id: 'negotiate', text: 'Try to negotiate with attackers', correct: false, damage: 25 }
+                ],
+                explanation: 'Never pay ransoms as it funds criminal activity. Isolate infected systems and restore from clean backups.'
+            }
+        ];
+
+        const powerUps = [
+            { id: 'firewall', name: 'Advanced Firewall', icon: '🛡️', cost: 30, description: 'Blocks 50% more attacks' },
+            { id: 'encryption', name: 'Quantum Encryption', icon: '🔒', cost: 40, description: 'Protects sensitive data' },
+            { id: 'vpn', name: 'Secure VPN', icon: '📶', cost: 25, description: 'Masks network traffic' }
+        ];
+
+        // Initialize game
+        function initGame() {
+            updateDisplay();
+            renderPowerUps();
+        }
+
+        // Update display
+        function updateDisplay() {
+            document.getElementById('level-display').textContent = gameState.level;
+            document.getElementById('health-display').textContent = gameState.health + '%';
+            document.getElementById('score-display').textContent = gameState.score;
+            document.getElementById('credits-display').textContent = gameState.credits;
+            document.getElementById('time-display').textContent = gameState.timeRemaining + 's';
+
+            // Update health color
+            const healthDisplay = document.getElementById('health-display');
+            if (gameState.health > 70) {
+                healthDisplay.style.color = '#00ff00';
+            } else if (gameState.health > 30) {
+                healthDisplay.style.color = '#ffff00';
+            } else {
+                healthDisplay.style.color = '#ff0000';
+            }
+
+            // Check for game over
+            if (gameState.health <= 0) {
+                showGameOver();
+            }
+        }
+
+        // Start mission
+        function startMission() {
+            currentScenario = scenarios[Math.floor(Math.random() * scenarios.length)];
+            selectedAnswer = null;
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('mission-content').classList.remove('hidden');
+
+            // Populate scenario data
+            document.getElementById('scenario-type').textContent = currentScenario.type;
+            document.getElementById('scenario-title').textContent = currentScenario.title;
+            document.getElementById('scenario-description').textContent = currentScenario.description;
+
+            // Show email if present
+            if (currentScenario.email) {
+                document.getElementById('email-preview').classList.remove('hidden');
+                document.getElementById('email-from').textContent = currentScenario.email.from;
+                document.getElementById('email-subject').textContent = currentScenario.email.subject;
+                document.getElementById('email-body').textContent = currentScenario.email.body;
+            } else {
+                document.getElementById('email-preview').classList.add('hidden');
+            }
+
+            // Render options
+            renderOptions();
+
+            // Start timer
+            gameState.timeRemaining = 60;
+            gameState.gameRunning = true;
+            startTimer();
+        }
+
+        // Render options
+        function renderOptions() {
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            currentScenario.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'option-button';
+                button.textContent = option.text;
+                button.onclick = () => handleAnswer(option);
+                container.appendChild(button);
+            });
+        }
+
+        // Handle answer
+        function handleAnswer(option) {
+            selectedAnswer = option;
+            gameState.gameRunning = false;
+            clearInterval(gameTimer);
+
+            // Update game state
+            if (option.correct) {
+                gameState.score += option.reward;
+                gameState.credits += Math.floor(option.reward / 2);
+                if (gameState.score >= gameState.level * 100) {
+                    gameState.level += 1;
+                }
+            } else {
+                gameState.health = Math.max(0, gameState.health - option.damage);
+            }
+
+            // Update option buttons
+            const buttons = document.querySelectorAll('.option-button');
+            buttons.forEach((button, index) => {
+                const optionData = currentScenario.options[index];
+                button.disabled = true;
+                
+                if (optionData === option) {
+                    button.classList.add(option.correct ? 'correct' : 'incorrect');
+                } else if (optionData.correct) {
+                    button.classList.add('correct');
+                }
+            });
+
+            // Show result
+            showResult();
+            updateDisplay();
+        }
+
+        // Show result
+        function showResult() {
+            const resultPanel = document.getElementById('result-panel');
+            resultPanel.classList.remove('hidden');
+            
+            if (selectedAnswer.correct) {
+                resultPanel.className = 'result-panel success';
+                document.getElementById('result-icon').textContent = '🛡️';
+                document.getElementById('result-title').textContent = 'Excellent Defense!';
+                document.getElementById('result-reward').textContent = `+${selectedAnswer.reward} points, +${Math.floor(selectedAnswer.reward/2)} credits`;
+                document.getElementById('result-reward').style.color = '#66ff66';
+            } else {
+                resultPanel.className = 'result-panel failure';
+                document.getElementById('result-icon').textContent = '⚠️';
+                document.getElementById('result-title').textContent = 'Security Breach!';
+                document.getElementById('result-reward').textContent = `-${selectedAnswer.damage} health`;
+                document.getElementById('result-reward').style.color = '#ff6666';
+            }
+
+            document.getElementById('result-explanation').textContent = currentScenario.explanation;
+        }
+
+        // Complete mission
+        function completeMission() {
+            document.getElementById('start-screen').classList.remove('hidden');
+            document.getElementById('mission-content').classList.add('hidden');
+            document.getElementById('result-panel').classList.add('hidden');
+            currentScenario = null;
+        }
+
+        // Start timer
+        function startTimer() {
+            gameTimer = setInterval(() => {
+                if (gameState.gameRunning && gameState.timeRemaining > 0) {
+                    gameState.timeRemaining--;
+                    updateDisplay();
+                } else {
+                    clearInterval(gameTimer);
+                    if (gameState.timeRemaining === 0) {
+                        gameState.gameRunning = false;
+                    }
+                }
+            }, 1000);
+        }
+
+        // Render power-ups
+        function renderPowerUps() {
+            const container = document.getElementById('powerups-container');
+            container.innerHTML = '';
+
+            powerUps.forEach(powerUp => {
+                const owned = gameState.powerUps[powerUp.id];
+                const div = document.createElement('div');
+                div.className = 'powerup-item';
+                
+                div.innerHTML = `
+                    <div class="powerup-header">
+                        <span>${powerUp.icon}</span>
+                        <span class="powerup-name">${powerUp.name}</span>
+                        ${owned > 0 ? `<span class="powerup-badge">${owned}</span>` : ''}
+                    </div>
+                    <p class="powerup-description">${powerUp.description}</p>
+                    <button class="buy-button ${gameState.credits >= powerUp.cost ? '' : 'disabled'}" 
+                            onclick="buyPowerUp('${powerUp.id}')" 
+                            ${gameState.credits < powerUp.cost ? 'disabled' : ''}>
+                        Buy - ${powerUp.cost} Credits
+                    </button>
+                `;
+                
+                container.appendChild(div);
+            });
+        }
+
+        // Buy power-up
+        function buyPowerUp(powerUpId) {
+            const powerUp = powerUps.find(p => p.id === powerUpId);
+            if (gameState.credits >= powerUp.cost) {
+                gameState.credits -= powerUp.cost;
+                gameState.powerUps[powerUpId]++;
+                updateDisplay();
+                renderPowerUps();
+            }
+        }
+
+        // Show game over
+        function showGameOver() {
+            document.getElementById('final-score').textContent = gameState.score;
+            document.getElementById('game-over-overlay').classList.remove('hidden');
+        }
+
+        // Reset game
+        function resetGame() {
+            gameState = {
